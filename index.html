@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>PHONE BREACH TERMINAL</title>
+<style>
+  body { background:#000; color:#00ff66; font-family:monospace; padding:20px; }
+  #screen { background:#011; padding:15px; border-radius:8px; max-width:900px; margin:auto; }
+  .line { white-space:pre-wrap; font-size:16px; }
+  .cursor { display:inline-block; width:10px; background:#00ff66; margin-left:4px; animation:blink .8s infinite; }
+  @keyframes blink { 50% { background:transparent; } }
+</style>
+</head>
+<body>
+<div id="screen"><div id="content"></div></div>
+
+<script>
+const target = "TargetPhone-+6012-XXXXXXX";
+const lines = [
+  `Initializing breach protocol v2.3...`,
+  `Loading modules: net_scan, decryptor, data_pull... [OK]`,
+  `Connecting to secure network... [OK]`,
+  `Pinging gateway... response in 0.02ms`,
+  `Scanning nearby devices...`,
+  `> Device found: ${target}`,
+  `Establishing secure link...`,
+  `Negotiating handshake... [ACCEPTED]`,
+  `Bypassing multi-layer encryption...`,
+  `Brute-forcing lockscreen...`,
+  `Access level granted: Administrator`,
+  `Accessing internal storage...`,
+  `Locating message database...`,
+  `Dumping call logs...`,
+  `Dumping contact list...`,
+  `Downloading media files...`,
+  `Packaging data archive...`,
+  `Uploading to secure server...`,
+  `Verifying checksum...`,
+  `Export complete.`,
+  `Closing connection...`,
+  `Operation finished.`
+];
+
+const content = document.getElementById('content');
+
+function typeLine(text, cb) {
+  const div = document.createElement('div');
+  div.className = 'line';
+  content.appendChild(div);
+  let i = 0;
+  function step() {
+    if (i < text.length) {
+      div.textContent += text[i++];
+      setTimeout(step, 20 + Math.random()*30);
+    } else {
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      div.appendChild(cursor);
+      setTimeout(()=>{ cursor.remove(); if(cb) cb(); }, 200);
+    }
+  }
+  step();
+}
+
+(function run(idx=0) {
+  if (idx >= lines.length) return;
+  typeLine(lines[idx], ()=> run(idx+1));
+})();
+</script>
+</body>
+</html>
